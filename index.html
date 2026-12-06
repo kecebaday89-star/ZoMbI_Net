@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZoMbI_Net</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#070d07">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ZoMbI_Net">
+<link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#070d07;--card:#101a10;--line:#1f3a1f;--tx:#e8f5e0;--mut:#8aa684;--neon:#a3e635;--blood:#dc2626}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,Arial,sans-serif;color:var(--tx);padding:14px;max-width:560px;margin:auto;
+    background:radial-gradient(circle at 80% -10%,#1d3a12 0,transparent 45%),var(--bg);min-height:100vh;min-height:100dvh}
+  header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  header img{width:68px;height:68px;border-radius:50%;box-shadow:0 0 18px #a3e63566}
+  h1{font:400 34px/1 Creepster,Impact,fantasy;color:var(--neon);margin:0;letter-spacing:1px;text-shadow:0 0 12px #a3e63588}
+  .motto{color:var(--mut);font-size:13px;font-style:italic;margin-top:2px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+  .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+  .sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+  .sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+  .sum b{display:block;font-size:26px}
+  .ok{color:var(--neon)}.bad{color:#ff5a4d}.mut{color:var(--mut);font-size:13px}
+  .bar{height:10px;background:#2a1212;border-radius:9px;overflow:hidden;margin-top:8px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#65a30d,var(--neon));width:0;transition:width .5s}
+  input{width:100%;padding:11px;border:1px solid var(--line);background:#0a120a;color:var(--tx);border-radius:10px;font-size:15px;margin-top:6px}
+  button{border:0;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:600;cursor:pointer;background:#2a3f2a;color:var(--tx)}
+  button.g{background:var(--neon);color:#0b1a02} button.r{background:#1c261c;color:var(--mut)}
+  button.w{background:#25d366;color:#04230f} button.d{background:var(--blood);color:#fff}
+  .tabs{display:flex;gap:6px;margin:10px 0}.tabs button{flex:1;background:#142014;color:var(--mut)}
+  .tabs button.on{background:var(--neon);color:#0b1a02}
+  .pc{border-left:4px solid var(--blood)}.pc.l{border-left-color:var(--neon)}
+  .badge{padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;background:var(--blood);color:#fff}
+  .badge.l{background:var(--neon);color:#0b1a02}
+  .acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .ov{position:fixed;inset:0;background:#000c;display:none;align-items:flex-end;justify-content:center;z-index:9}
+  .ov.s{display:flex}
+  .sheet{background:var(--card);border-top:2px solid var(--neon);border-radius:18px 18px 0 0;padding:16px;width:100%;max-width:560px;max-height:92vh;overflow:auto}
+  .sheet img{width:100%;border-radius:10px;margin:8px 0}
+  .big{width:100%;margin-top:8px;padding:16px;font-size:16px}
+  summary{cursor:pointer;font-weight:700;color:var(--neon)}
+
+  html{-webkit-text-size-adjust:100%}
+  body{padding:0 14px calc(92px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+  input{user-select:text}
+  header.top{position:sticky;top:0;z-index:5;margin:0 -14px 12px;padding:10px 14px;background:#070d07ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header.top img{width:46px;height:46px}
+  header.top h1{font-size:27px}
+  header.top .ttl{flex:1;min-width:0}
+  header.top .motto{font-size:10.5px}
+  header.top h1{font-size:24px}
+  #bulan{width:172px;flex:none;margin:0;padding:8px 6px;font-size:13px}
+  .view{display:none;animation:fi .25s}.view.on{display:block}
+  @keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;background:#0b140bf2;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+  .nav button{flex:1;max-width:170px;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:6px}
+  .nav button span{font-size:22px;filter:grayscale(1);opacity:.7}
+  .nav button.on{color:var(--neon)}.nav button.on span{filter:none;opacity:1}
+  #splash{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s}
+  #splash.hide{opacity:0;pointer-events:none}
+  #splash img{width:150px;height:150px;border-radius:50%;animation:pl 1.4s infinite;box-shadow:0 0 30px #a3e63577}
+  #splash b{font:400 40px Creepster,Impact,fantasy;color:var(--neon);text-shadow:0 0 14px #a3e63599}
+  @keyframes pl{50%{transform:scale(1.07);box-shadow:0 0 50px #a3e635aa}}
+  .sheet{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+</style>
+</head>
+<body>
+<div id="splash"><img id="sp" alt=""><b>ZoMbI_Net</b><span class="mut">Membangkitkan data…</span></div>
+<header class="top"><img id="logo" src="icon-192.png" alt="ZoMbI_Net">
+  <div class="ttl"><h1>ZoMbI_Net</h1><div class="motto">Koneksi Abadi, Gak Pernah Mati!</div></div>
+  <input type="month" id="bulan" onchange="muat()"></header>
+
+<section class="view on" id="v-home">
+<div class="sum">
+  <div><span class="mut">✅ Lunas</span><b class="ok" id="sL">0</b><span class="mut" id="nL"></span></div>
+  <div><span class="mut">🧟 Belum bayar</span><b class="bad" id="sB">0</b><span class="mut" id="nB"></span></div>
+</div>
+<div class="card"><div class="row mut"><span>Progres pembayaran</span><b id="pct">0%</b></div><div class="bar"><i id="pb"></i></div></div>
+<button class="big g" onclick="tab('Belum');nav('list')">🧟 Lihat yang belum bayar</button>
+</section>
+<section class="view" id="v-list">
+<div class="tabs">
+  <button id="t-all" class="on" onclick="tab('all')">Semua</button>
+  <button id="t-Belum" onclick="tab('Belum')">Belum</button>
+  <button id="t-Lunas" onclick="tab('Lunas')">Lunas</button>
+</div>
+<div id="list"><p class="mut">Membangkitkan data…</p></div>
+</section>
+<section class="view" id="v-add"><div class="card"><b class="ok">+ Tambah pelanggan</b>
+  <input id="nama" placeholder="Nama pelanggan"><input id="paket" placeholder="Paket (mis. 10 Mbps)">
+  <input id="tarif" type="number" placeholder="Tarif per bulan (Rp)"><input id="hp" placeholder="No. WhatsApp (628xxxx)">
+  <button class="big g" onclick="tambah()">Simpan pelanggan</button></div></section>
+<nav class="nav">
+  <button id="n-home" class="on" onclick="nav('home')"><span>🏠</span>Beranda</button>
+  <button id="n-list" onclick="nav('list')"><span>👥</span>Pelanggan</button>
+  <button id="n-add" onclick="nav('add')"><span>➕</span>Tambah</button>
+</nav>
+
+<!-- Pilih metode bayar -->
+<div class="ov" id="ovPay" onclick="if(event.target===this)tutup()"><div class="sheet">
+  <b>Pembayaran diterima lewat?</b><div class="mut" id="payInfo"></div>
+  <button class="big g" onclick="bayar('Cash')">💵 Cash (Tunai)</button>
+  <button class="big g" onclick="bayar('Transfer')">🏦 Transfer</button>
+  <button class="big r" onclick="tutup()">Batal</button>
+</div></div>
+
+<!-- Struk -->
+<div class="ov" id="ovStruk" onclick="if(event.target===this)tutup()"><div class="sheet">
+  <b class="ok">🧾 Struk pembayaran otomatis</b><div class="mut" id="waInfo"></div>
+  <img id="im" alt="Struk"><canvas id="cv" style="display:none"></canvas>
+  <div class="mut">Tekan lama gambar untuk menyimpan, atau pakai tombol di bawah.</div>
+  <div class="acts"><button class="w" onclick="kirim()">Kirim ke pelanggan</button>
+  <button onclick="simpan()">Unduh</button><button class="r" onclick="tutup()">Tutup</button></div>
+</div></div>
+
+<div class="ov" id="ovPin" style="z-index:120"><div class="sheet"><b class="ok">🔐 Masuk ZoMbI_Net</b>
+  <div class="mut" id="pinMsg"></div><input id="pinIn" type="password" placeholder="PIN / kata sandi" onkeydown="if(event.key==='Enter')masuk()">
+  <button class="big g" onclick="masuk()">Masuk</button></div></div>
+
+<script>
+const API_URL='https://script.google.com/macros/s/AKfycbzqpNkeXGj2VjFi6h2lJEgTfapAe1X3rJ4dcsleHNfXkEVeAatSQKaZRzlPxupmTxUO/exec';
+let PIN=localStorage.getItem('zn_pin')||'';
+function gs(fn,args,ok,fail){
+  fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({pin:PIN,fn:fn,args:args})})
+  .then(r=>r.json()).then(j=>{
+    if(j.error==='PIN'){PIN='';localStorage.removeItem('zn_pin');mintaPin('PIN salah, coba lagi');return}
+    if(j.error)throw new Error(j.error);ok&&ok(j.data)})
+  .catch(e=>{if(fail)fail(e);else alert('Gagal: '+e.message)});
+}
+function mintaPin(m){bukaSplash();$('pinMsg').textContent=m||'Masukkan PIN / kata sandi Anda';$('pinIn').value='';$('ovPin').classList.add('s')}
+function masuk(){const v=$('pinIn').value.trim();if(!v)return;PIN=v;localStorage.setItem('zn_pin',v);$('ovPin').classList.remove('s');muat()}
+const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const MOTTO='Koneksi Abadi, Gak Pernah Mati!';
+let data=[],filter='all',pending=null,cur=null;
+const $=id=>document.getElementById(id);
+const rp=n=>'Rp '+n.toLocaleString('id-ID');
+const bln=()=>$('bulan').value;
+const periode=()=>{const [y,m]=bln().split('-');return BLN[+m-1]+' '+y};
+const tglIndo=s=>{const m=(s||'').match(/(\d+)\/(\d+)\/(\d+) (\d+:\d+)/);return m?(+m[1])+' '+BLN[+m[2]-1]+' '+m[3]+', '+m[4]+' WIB':s};
+const logoImg=new Image();logoImg.src=$('logo').src;
+
+const d0=new Date();$('bulan').value=d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0');
+
+$('sp').src=$('logo').src;let first=true;
+const bukaSplash=()=>{if(first){first=false;setTimeout(()=>$('splash').classList.add('hide'),700)}};
+function nav(v){['home','list','add'].forEach(x=>{$('v-'+x).classList.toggle('on',x===v);$('n-'+x).classList.toggle('on',x===v)});scrollTo(0,0)}
+function muat(){gs('getData',[bln()],d=>{data=d;tampil();bukaSplash()},e=>{bukaSplash();alert('Gagal: '+e.message)})}
+function tab(f){filter=f;['all','Belum','Lunas'].forEach(x=>$('t-'+x).classList.toggle('on',x===f));tampil()}
+function tampil(){
+  const L=data.filter(x=>x.status==='Lunas'),B=data.filter(x=>x.status!=='Lunas');
+  $('sL').textContent=L.length;$('nL').textContent=rp(L.reduce((a,x)=>a+x.tarif,0));
+  $('sB').textContent=B.length;$('nB').textContent=rp(B.reduce((a,x)=>a+x.tarif,0));
+  const p=data.length?Math.round(L.length/data.length*100):0;$('pct').textContent=p+'%';$('pb').style.width=p+'%';
+  const show=data.filter(x=>filter==='all'||(filter==='Lunas')===(x.status==='Lunas'));
+  $('list').innerHTML=show.length?show.map(x=>{
+    const l=x.status==='Lunas';
+    const wa='https://wa.me/'+x.hp.replace(/\D/g,'')+'?text='+encodeURIComponent(`Halo ${x.nama}, mengingatkan tagihan ZoMbI_Net bulan ${periode()} sebesar ${rp(x.tarif)}. Terima kasih 🧟`);
+    return `<div class="card pc ${l?'l':''}"><div class="row"><b>${x.nama}</b><span class="badge ${l?'l':''}">${l?'LUNAS':'BELUM'}</span></div>
+    <div class="mut">${x.paket} · ${rp(x.tarif)}${l?' · '+x.metode+' · '+tglIndo(x.tgl):''}</div>
+    <div class="acts">${l?`<button class="g" onclick="lihat('${x.id}')">🧾 Lihat Struk</button><button class="r" onclick="batal('${x.id}')">Batalkan</button>`
+      :`<button class="g" onclick="konfirmasi('${x.id}')">✔ Konfirmasi Lunas</button><a href="${wa}" target="_blank"><button class="w">Tagih WA</button></a>`}
+    <button class="r" onclick="hapus('${x.id}','${x.nama.replace(/'/g,'')}')">Hapus</button></div></div>`}).join(''):'<p class="mut">Tidak ada data.</p>';
+}
+function tutup(){$('ovPay').classList.remove('s');$('ovStruk').classList.remove('s')}
+function konfirmasi(id){pending=id;const x=data.find(d=>d.id===id);$('payInfo').textContent=x.nama+' · '+periode()+' · '+rp(x.tarif);$('ovPay').classList.add('s')}
+function bayar(m){
+  const id=pending;$('ovPay').classList.remove('s');
+  gs('setStatus',[id,bln(),'Lunas',m],r=>{if(!r)return alert('Data tidak ditemukan');
+    Object.assign(data.find(d=>d.id===id),r);tampil();lihat(id);$('waInfo').textContent=r.wa==='terkirim'?'✅ Struk sudah terkirim otomatis ke WhatsApp pelanggan':r.wa==='gagal'?'⚠️ Gagal kirim otomatis, gunakan tombol kirim manual':''});
+}
+function batal(id){if(confirm('Batalkan status lunas?'))gs('setStatus',[id,bln(),'Belum',''],()=>{Object.assign(data.find(d=>d.id===id),{status:'Belum',tgl:'',metode:'',resi:''});tampil()})}
+function lihat(id){$('waInfo').textContent='';cur=data.find(d=>d.id===id);gambar(cur);$('im').src=$('cv').toDataURL('image/png');$('ovStruk').classList.add('s')}
+
+function gambar(x){
+  const c=$('cv'),g=c.getContext('2d');c.width=600;c.height=900;
+  const ctr=(t,y,f,col)=>{g.font=f;g.fillStyle=col;g.textAlign='center';g.fillText(t,300,y)};
+  const baris=(a,b,y)=>{g.font='18px Arial';g.fillStyle='#4b5d45';g.textAlign='left';g.fillText(a,40,y);g.font='bold 19px Arial';g.fillStyle='#10200b';g.textAlign='right';g.fillText(b,560,y)};
+  const garis=y=>{g.strokeStyle='#9bb08f';g.setLineDash([7,6]);g.beginPath();g.moveTo(40,y);g.lineTo(560,y);g.stroke();g.setLineDash([])};
+  g.fillStyle='#f4f7ec';g.fillRect(0,0,600,900);
+  g.fillStyle='#070d07';g.fillRect(0,0,600,235);
+  g.drawImage(logoImg,215,12,170,170);
+  ctr('ZoMbI_Net',212,'bold 34px Impact, Arial','#a3e635');
+  ctr('“'+MOTTO+'”',230,'italic 15px Arial','#b9d6ad');
+  ctr('STRUK PEMBAYARAN',285,'bold 24px Arial','#10200b');
+  garis(305);
+  baris('No. Resi',x.resi,345);baris('Nama Pelanggan',x.nama,393);baris('Paket',x.paket,441);
+  baris('Periode Tagihan',periode(),489);baris('Tanggal Bayar',tglIndo(x.tgl),537);baris('Metode Bayar',x.metode,585);
+  garis(615);
+  ctr('TOTAL DIBAYAR',660,'bold 18px Arial','#4b5d45');
+  ctr(rp(x.tarif),715,'bold 44px Arial','#10200b');
+  g.save();g.translate(300,790);g.rotate(-0.15);g.strokeStyle='#dc2626';g.lineWidth=6;g.strokeRect(-110,-34,220,68);
+  g.fillStyle='#dc2626';g.font='bold 46px Impact, Arial';g.textAlign='center';g.fillText('LUNAS',0,16);g.restore();
+  garis(840);
+  ctr('Terima kasih sudah jadi bagian dari ZoMbI_Net 🧟',868,'15px Arial','#4b5d45');
+  ctr('Struk ini sah tanpa tanda tangan',888,'12px Arial','#7d8f75');
+}
+function simpan(){const a=document.createElement('a');a.href=$('cv').toDataURL('image/png');a.download='Struk-'+cur.resi+'.png';a.click()}
+function kirim(){
+  const txt=`🧾 STRUK ZoMbI_Net\n${cur.nama} telah LUNAS membayar langganan ${periode()}\nJumlah: ${rp(cur.tarif)}\nMetode: ${cur.metode}\nTanggal: ${tglIndo(cur.tgl)}\nNo. Resi: ${cur.resi}\n\n“${MOTTO}”`;
+  $('cv').toBlob(b=>{const f=new File([b],'Struk-'+cur.resi+'.png',{type:'image/png'});
+    const fb=()=>{simpan();window.open('https://wa.me/'+cur.hp.replace(/\D/g,'')+'?text='+encodeURIComponent(txt),'_blank')};
+    if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:txt}).catch(fb);else fb()});
+}
+function tambah(){
+  if(!$('nama').value.trim())return alert('Isi nama pelanggan');
+  gs('tambahPelanggan',[{nama:$('nama').value.trim(),paket:$('paket').value,tarif:$('tarif').value,hp:$('hp').value}],()=>{['nama','paket','tarif','hp'].forEach(i=>$(i).value='');muat();nav('list')});
+}
+function hapus(id,n){if(confirm('Hapus pelanggan '+n+'?'))gs('hapusPelanggan',[id],()=>muat())}
+if(!PIN)mintaPin('');else muat();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
+
+{
+  "name": "ZoMbI_Net",
+  "short_name": "ZoMbI_Net",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070d07",
+  "theme_color": "#070d07",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
+
+const C='zombinet-v1',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
+self.addEventListener('fetch',e=>{
+  if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
+  e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request)));
+});
