@@ -52,7 +52,12 @@
   header.top .ttl{flex:1;min-width:0}
   header.top .motto{font-size:10.5px}
   header.top h1{font-size:24px}
-  #bulan{width:172px;flex:none;margin:0;padding:8px 6px;font-size:13px}
+  header.top{flex-wrap:wrap;gap:6px 12px}
+  .mbar{flex:1 0 100%;display:flex;gap:8px}
+  .mbar select{flex:1;min-width:0;padding:10px;border:1px solid var(--line);background:#0a120a;color:var(--tx);border-radius:10px;font-size:15px;font-weight:600;color-scheme:dark}
+  .mbar select#sb{flex:1.6}
+  .mbar b{font-size:16px;color:var(--neon)}
+  .mbar button{width:56px;font-size:20px;padding:4px 0}
   .view{display:none;animation:fi .25s}.view.on{display:block}
   @keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;background:#0b140bf2;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
@@ -71,7 +76,8 @@
 <div id="splash"><img id="sp" alt=""><b>ZoMbI_Net</b><span class="mut">Membangkitkan data…</span></div>
 <header class="top"><img id="logo" src="icon-192.png" alt="ZoMbI_Net">
   <div class="ttl"><h1>ZoMbI_Net</h1><div class="motto">Koneksi Abadi, Gak Pernah Mati!</div></div>
-  <input type="month" id="bulan" onchange="muat()"></header>
+  <input type="hidden" id="bulan">
+  <div class="mbar"><select id="sb" onchange="pilih()"></select><select id="st" onchange="pilih()"></select></div></header>
 
 <section class="view on" id="v-home">
 <div class="sum">
@@ -144,6 +150,16 @@ const logoImg=new Image();logoImg.src=$('logo').src;
 
 const d0=new Date();$('bulan').value=d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0');
 
+function lbl(){
+  const [y,m]=bln().split('-').map(Number),y0=new Date().getFullYear();
+  if(!$('sb').options.length){
+    BLN.forEach((n,i)=>$('sb').add(new Option(n,i+1)));
+    for(let a=y0-5;a<=y0+15;a++)$('st').add(new Option(a,a));
+  }
+  $('sb').value=m;$('st').value=y;
+}
+function pilih(){$('bulan').value=$('st').value+'-'+String($('sb').value).padStart(2,'0');muat()}
+lbl();
 $('sp').src=$('logo').src;let first=true;
 const bukaSplash=()=>{if(first){first=false;setTimeout(()=>$('splash').classList.add('hide'),700)}};
 function nav(v){['home','list','add'].forEach(x=>{$('v-'+x).classList.toggle('on',x===v);$('n-'+x).classList.toggle('on',x===v)});scrollTo(0,0)}
@@ -213,5 +229,4 @@ if(!PIN)mintaPin('');else muat();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
-</html>
 </html>
